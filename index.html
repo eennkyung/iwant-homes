@@ -427,6 +427,34 @@ html{scrollbar-gutter:stable}
 #results-title:focus:not(:focus-visible){outline:none}
 @media(max-width:760px){.criteria-actions{gap:9px;flex-wrap:wrap;margin-top:4px}.criteria-actions .criteria-apply{min-height:48px;font-size:15px;padding:11px 20px}.criteria-pending{font-size:12px}}
 @media(max-width:380px){.criteria-actions .criteria-pending{flex-basis:100%}.criteria-actions .criteria-apply{width:100%}}
+/* Keep the search controls compact so results start higher on the page. */
+.hero{padding-block:16px 12px}
+.hero .hero-subtitle{margin-top:4px}
+.simple-search{padding:3px;margin-bottom:10px}
+.simple-search .search-form{align-items:center}
+.simple-search .search-region,.simple-search .search-price{min-height:44px;padding-block:3px}
+.simple-search .search-submit{width:44px;height:44px;min-width:44px}
+.simple-life{padding:0 0 6px;margin-bottom:16px}
+.simple-life-row{margin-bottom:5px}
+.criteria-showcase{padding-bottom:8px}
+.criterion-card{height:auto;min-height:0}
+.criterion-main{gap:4px;padding:8px 10px}
+.criterion-identity{min-height:28px;gap:6px}
+.criterion-art{width:28px;height:28px}
+.criterion-info{top:8px}
+.criterion-fields{gap:4px}
+.criterion-state{min-height:0;line-height:1.5}
+.criteria-actions,.criteria-actions .criteria-apply{margin-top:0}
+.criteria-actions{padding-top:0}
+.criteria-actions .criteria-apply{min-height:44px;padding-block:7px}
+@media(max-width:760px){
+ .hero{padding-block:12px 10px}
+ .simple-search{margin-bottom:8px}
+ .simple-life{margin-bottom:14px}
+ .criterion-info{top:0}
+ .criterion-identity{padding-right:40px}
+ .view-map #homes-view .map-surface{height:clamp(170px,25dvh,220px)}
+}
 </style>
 </head>
 <body>
@@ -457,7 +485,7 @@ const districtDongs={
 '중원구':['성남동','중앙동','금광1동','금광2동','은행1동','은행2동','상대원1동','상대원2동','상대원3동','하대원동','도촌동'],
 '분당구':['분당동','수내1동','수내2동','수내3동','정자동','정자1동','정자2동','정자3동','서현1동','서현2동','이매1동','이매2동','야탑1동','야탑2동','야탑3동','판교동','삼평동','백현동','금곡동','구미1동','구미동','운중동']
 };
-const state={deposit:2000,budget:60,destination:'판교역',limit:40,interests:['공원 가까이'],selected:[],saved:[],view:'homes',mode:'list',dong:null,onlySaved:false,sort:'default',park:500,library:0,energy:0,heat:0,record:0,mapDong:'야탑1동',query:'',gu:'',city:'성남시'};
+const state={deposit:2000,budget:60,destination:'판교역',limit:40,interests:['공원 가까이'],selected:[],saved:[],view:'homes',mode:'map',dong:null,onlySaved:false,sort:'default',park:500,library:0,energy:0,heat:0,record:0,mapDong:'야탑1동',query:'',gu:'',city:'성남시'};
 homes.forEach((h,i)=>{h.city='성남시';h.gu='분당구';h.record=[true,false,null,true,null,false][i];h.complex=['햇살하우스','책뜰빌라','탄천하우스','야탑스테이','녹빛오피스텔','책뜰빌라'][i]});
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>n>=10000?`${n/10000}억원`:`${n.toLocaleString()}만원`;const get=id=>homes.find(h=>h.id===Number(id));let opener=null;
 function roomSvg(n){const colors=[['#dfdfc9','#c7c2ac','#567f65'],['#e6ddd2','#c9ad90','#9d7d5c'],['#dce4db','#bec8b5','#70876a'],['#e3e4e0','#bdc4bd','#708580'],['#e5e3da','#c7bfaa','#9e9377'],['#dee2d8','#c1b89e','#7c926a']][n];return `<svg viewBox="0 0 230 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="실내 공간 예시 일러스트"><path fill="${colors[0]}" d="M0 0h230v180H0z"/><path fill="#f5f5ed" d="M0 0h145v120H0z"/><path fill="${colors[1]}" d="m0 120 145-8 85 24v44H0z"/><path fill="#f0f4e9" d="M18 19h86v75H18z"/><path fill="#b8ced0" d="M22 23h78v67H22z"/><path d="M61 23v67M22 58h78" stroke="#f7faf4" stroke-width="4"/><path d="m22 76 20-14 20 8 38-20v40H22z" fill="#a5ba96"/><path d="M111 16v82M10 16v82" stroke="#fffdf4" stroke-width="13" opacity=".8"/><path fill="#9c8c73" d="M35 117h139v35H35z"/><path fill="#f5f0e3" d="m34 113 76-9 67 16v18l-143 1z"/><path fill="${colors[2]}" d="m101 105 78 14v22l-78-9z"/><path fill="#fffdf8" d="m43 111 36-4 22 4-33 6z"/><path d="M179 85h35v6h-35zm5 6v27m25-27v34" stroke="#837b63" stroke-width="3"/><path d="M196 85V56" stroke="#638260" stroke-width="3"/><ellipse cx="187" cy="62" rx="6" ry="14" transform="rotate(-35 187 62)" fill="#79956b"/><ellipse cx="202" cy="54" rx="6" ry="14" transform="rotate(25 202 54)" fill="#90a780"/><path d="m189 77 15 0-3 9h-9z" fill="#b6a282"/><path d="m0 166 230-5m-139-28-35 47m87-40-5 40" stroke="#a09175" opacity=".25"/></svg>`}
